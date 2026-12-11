@@ -331,7 +331,7 @@ func reserve(last *int64, seq int64, n int) int64 {
 // and the 12-bit fraction (seq&0xFFF) in bytes 6–7. It also sets the variant
 // bits; the random rand_b in bytes 8–15 is otherwise kept.
 func setV7(u *UUID, seq int64) {
-	binary.BigEndian.PutUint64(u[:8], uint64(seq>>12)<<16|uint64(seq&0xFFF))
+	binary.BigEndian.PutUint64(u[:8], uint64(seq>>12)<<16|uint64(seq&0xFFF)) //nolint:gosec // G115: intentional bit packing; only the low 48 bits of the timestamp are kept
 	stamp(u, V7)
 }
 

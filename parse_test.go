@@ -56,8 +56,7 @@ func TestParseErrors(t *testing.T) {
 			if err == nil {
 				t.Fatalf("Parse(%q) should return error", tt.input)
 			}
-			var perr *ParseError
-			if !errors.As(err, &perr) {
+			if _, ok := errors.AsType[*ParseError](err); !ok {
 				t.Fatalf("Parse(%q) error type = %T, want *ParseError", tt.input, err)
 			}
 		})

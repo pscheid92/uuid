@@ -1,53 +1,88 @@
 version: "2"
 
+run:
+  timeout: 5m
+
 linters:
   default: standard
   enable:
-    - asciicheck
     - bidichk
-    - copyloopvar
-    - dupword
     - durationcheck
-    - errname
     - errorlint
-    - gocritic
-    - godoclint
-    - godot
-    - goprintffuncname
-    - gosec
-    - intrange
-    - misspell
-    - nakedret
     - nilerr
-    - noctx
-    - prealloc
-    - revive
+    - gosec
+    - gocritic
+    - copyloopvar
+    - intrange
+    - modernize
     - unconvert
-    - unparam
-    - wastedassign
-
-  exclusions:
-    rules:
-      # SHA-1 is required by RFC 9562 for V5 UUIDs, not used for security.
-      - linters: [gosec]
-        rules: [G505]
-        path: generate\.go
-      # Narrowing int64/uint64 to byte after shifting is intentional in bit packing.
-      - linters: [gosec]
-        rules: [G115]
-        path: _test\.go
-      # Loop bounds are guaranteed by fixed-size arrays (hexOffsets [16]int, UUID [16]byte).
-      - linters: [gosec]
-        rules: [G602]
-        path: \.go
+    - usestdlibvars
+    - errname
+    - misspell
+    - nolintlint
+    - revive
+    - bodyclose
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
 
   settings:
-    godot:
-      scope: toplevel
-    nakedret:
-      max-func-lines: 0
+    govet:
+      enable:
+        - nilness
+
+    staticcheck:
+      checks: ["all", "-ST1000", "-ST1020"] # no package-comment requirements
+
+    gosec:
+      excludes:
+        - G104 # errcheck already covers unchecked errors
+
     gocritic:
       enabled-tags:
         - diagnostic
         - performance
-        - style
+
+    revive:
+      enable-default-rules: true
+      rules:
+        - name: unused-parameter
+          disabled: true # flags every interface method that ignores an argument
+
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+    misspell:
+      locale: US
+
+  exclusions:
+    generated: lax
+    presets:
+      - common-false-positives
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
+          - gosec
+          - noctx
+      # SHA-1 is required by RFC 9562 for V5 UUIDs, not used for security.
+      - linters: [gosec]
+        text: "G(401|505)"
+        path: generate\.go
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+    goimports:
+      local-prefixes:
+        - github.com/pscheid92/uuid
