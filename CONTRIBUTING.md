@@ -6,20 +6,22 @@ Thank you for considering contributing to this project!
 
 - **Go 1.27+**: this library uses features from Go 1.24 through 1.26 and targets the current stable release
 - **Zero external dependencies**: only the Go standard library is allowed
-- **100% test coverage**: verify with:
-  ```bash
-  go test -coverprofile=coverage.out ./... && go tool cover -func=coverage.out
-  ```
+- **100% test coverage**: verify with `just cover`
 
 ## Development Commands
 
+The common commands are recipes in the `justfile` ([just](https://github.com/casey/just)); run `just` to list them.
+
 ```bash
-go test ./...                       # run all tests
-go test -race ./...                 # run with race detector
-go vet ./...                        # static analysis
-go test -bench=. -benchmem ./...    # benchmarks
-go test -fuzz='^FuzzParse$' -fuzztime=30s ./...     # fuzz Parse
-go test -fuzz=FuzzParseLenient -fuzztime=30s ./...  # fuzz ParseLenient
+just test             # run all tests
+just race             # run with race detector
+just cover            # tests + require 100% coverage
+just vet              # static analysis
+just lint             # golangci-lint
+just fmt              # format code
+just fuzz             # fuzz all decoders (just fuzz 5m for longer)
+just bench            # benchmarks
+just check            # everything the PR checklist needs
 ```
 
 ## Test Conventions
@@ -31,9 +33,7 @@ go test -fuzz=FuzzParseLenient -fuzztime=30s ./...  # fuzz ParseLenient
 
 ## Pull Request Checklist
 
-- [ ] `go test -race ./...` passes
-- [ ] `go vet ./...` is clean
-- [ ] 100% test coverage maintained
+- [ ] `just check` passes (vet, lint, race, zero-alloc, 100% coverage)
 - [ ] No new external dependencies added
 - [ ] Documentation updated if public API changed
 

@@ -4,15 +4,23 @@ Modern Go UUID library (RFC 9562) targeting Go 1.27. Module: `github.com/pscheid
 
 ## Commands
 
+Recipes live in the `justfile` (`just` lists them):
+
 ```bash
-go test ./...                           # run all tests
-go test -race ./...                     # run with race detector
-go vet ./...                            # static analysis
-go test -bench=. -benchmem ./...        # benchmarks with alloc stats
-go test -fuzz=FuzzDecodersAgree -fuzztime=30s ./...   # fuzz all decoders: agreement + round-trip
-cd bench && go test -bench=. -benchmem ./...          # comparison benchmarks vs stdlib uuid, google/uuid, gofrs/uuid
-GOOS=linux GOARCH=386 go vet ./...      # 32-bit type-check (CI also runs the tests on linux/386)
-go run golang.org/x/exp/cmd/gorelease@latest          # API diff against the last release (needs a clean tree)
+just test             # run all tests
+just race             # run with race detector
+just zeroalloc        # zero-alloc guarantees (they skip under -race)
+just cover            # tests + require 100% coverage
+just vet              # go vet, library and bench module
+just vet-cross        # type-check on linux/386 and s390x (CI also runs the tests on linux/386)
+just lint             # golangci-lint
+just fmt              # gofmt + goimports
+just fuzz             # fuzz all decoders: agreement + round-trip (just fuzz 5m for longer)
+just bench            # benchmarks with alloc stats
+just bench-compare    # comparison benchmarks vs stdlib uuid, google/uuid, gofrs/uuid
+just gorelease        # API diff against the last release (needs a clean tree)
+just vuln             # govulncheck
+just check            # vet, vet-cross, lint, race, zeroalloc, cover
 ```
 
 ## Architecture
