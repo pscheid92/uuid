@@ -103,9 +103,11 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # Pinned to a minor version so a new release's linters cannot fail
+      # unrelated PRs; patch releases are picked up automatically.
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: latest
+          version: v2.16
 
   vulncheck:
     runs-on: ubuntu-latest
