@@ -1,4 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>pscheid92/renovate-config:go-library"]
+  "extends": ["github>pscheid92/renovate-config:go-library", "github>pscheid92/renovate-config:automerge"]
 }
